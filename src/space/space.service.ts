@@ -3,7 +3,7 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { PrismaService } from 'src/prisma/prisma.service';
+import { PrismaService } from '../../src/prisma/prisma.service';
 import { SpaceMember, SpaceWithRole } from './types/space.types';
 import { Space, SpaceRole } from '@prisma/client';
 import {
@@ -12,8 +12,8 @@ import {
   UpdateMemberRoleDto,
   UpdateSpaceDto,
 } from './dto/index';
-import { PaginatedResult } from 'src/common/types/pagination.types';
-import { PaginationDto } from 'src/common/dto/pagination.dto';
+import { PaginatedResult } from '../../src/common/types/pagination.types';
+import { PaginationDto } from '../../src/common/dto/pagination.dto';
 
 @Injectable()
 export class SpaceService {

@@ -9,13 +9,13 @@ import {
 } from '@nestjs/common';
 import { CategoryService } from './category.service';
 import { CreateCategoryDto } from './dto/create-category.dto';
-import { ApiResponse, successResponse } from 'src/common/response.util';
+import { ApiResponse, successResponse } from '../common/response.util';
 import { Category } from '@prisma/client';
 import { GetCategoriesDto } from './dto/get-categories.dto';
-import { PaginatedResult } from 'src/common/types/pagination.types';
-import { CurrentUser } from 'src/common/decorators/current-user.decorator';
-import type { UserProfile } from 'src/auth/types/auth.types';
-import { JwtGuard } from 'src/auth/guards/jwt.guard';
+import { PaginatedResult } from '../common/types/pagination.types';
+import { CurrentUser } from '../common/decorators/current-user.decorator';
+import type { UserProfile } from '../auth/types/auth.types';
+import { JwtGuard } from '../auth/guards/jwt.guard';
 
 @Controller('space/:spaceId/category')
 export class CategoryController {

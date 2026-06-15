@@ -10,12 +10,12 @@ import {
 } from '@nestjs/common';
 import { AuthService } from './auth.service';
 import { GetUsersDto, LoginDto, SignupDto } from './dto';
-import { ApiResponse, successResponse } from 'src/common/response.util';
+import { ApiResponse, successResponse } from '../common/response.util';
 import { AuthResponse } from './types/auth.types';
 import type { UserProfile } from './types/auth.types';
 import { JwtGuard } from './guards/jwt.guard';
-import { CurrentUser } from 'src/common/decorators/current-user.decorator';
-import { PaginatedResult } from 'src/common/types/pagination.types';
+import { CurrentUser } from '../common/decorators/current-user.decorator';
+import { PaginatedResult } from '../common/types/pagination.types';
 
 @Controller('auth')
 export class AuthController {

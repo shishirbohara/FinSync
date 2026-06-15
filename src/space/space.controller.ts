@@ -12,14 +12,14 @@ import {
   HttpStatus,
 } from '@nestjs/common';
 import { SpaceService } from './space.service';
-import { ApiResponse, successResponse } from 'src/common/response.util';
+import { ApiResponse, successResponse } from '../common/response.util';
 import { SpaceMember, SpaceWithRole } from './types/space.types';
-import { JwtGuard } from 'src/auth/guards/jwt.guard';
-import { CurrentUser } from 'src/common/decorators/current-user.decorator';
-import type { UserProfile } from 'src/auth/types/auth.types';
-import { PaginatedResult } from 'src/common/types/pagination.types';
+import { JwtGuard } from '../auth/guards/jwt.guard';
+import { CurrentUser } from '../common/decorators/current-user.decorator';
+import type { UserProfile } from '../auth/types/auth.types';
+import { PaginatedResult } from '../common/types/pagination.types';
 import { Space } from '@prisma/client';
-import { PaginationDto } from 'src/common/dto/pagination.dto';
+import { PaginationDto } from '../common/dto/pagination.dto';
 import {
   CreateSpaceDto,
   GetSpacesDto,

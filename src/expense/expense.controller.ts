@@ -9,12 +9,12 @@ import {
 } from '@nestjs/common';
 import { ExpenseService } from './expense.service';
 import { CreateExpenseDto, GetExpensesDto } from './dto/index';
-import { JwtGuard } from 'src/auth/guards/jwt.guard';
-import { CurrentUser } from 'src/common/decorators/current-user.decorator';
-import type { UserProfile } from 'src/auth/types/auth.types';
-import { ApiResponse, successResponse } from 'src/common/response.util';
+import { JwtGuard } from '../auth/guards/jwt.guard';
+import { CurrentUser } from '../common/decorators/current-user.decorator';
+import type { UserProfile } from '../auth/types/auth.types';
+import { ApiResponse, successResponse } from '../common/response.util';
 import { Expense } from '@prisma/client';
-import { PaginatedResult } from 'src/common/types/pagination.types';
+import { PaginatedResult } from '../common/types/pagination.types';
 import { ExpenseWithDetails } from './types/expense.types';
 
 @Controller('space/:spaceId/expenses')

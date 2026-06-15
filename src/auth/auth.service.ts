@@ -4,10 +4,10 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
-import { PrismaService } from 'src/prisma/prisma.service';
+import { PrismaService } from '../prisma/prisma.service';
 import { GetUsersDto, LoginDto, SignupDto } from './dto';
 import * as argon2 from 'argon2';
-import { PaginatedResult } from 'src/common/types/pagination.types';
+import { PaginatedResult } from '../common/types/pagination.types';
 import { UserProfile } from './types/auth.types';
 
 @Injectable()

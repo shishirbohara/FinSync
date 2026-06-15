@@ -1,14 +1,25 @@
 import { NestFactory } from '@nestjs/core';
+import { ExpressAdapter } from '@nestjs/platform-express';
 import { AppModule } from './app.module';
 import { GlobalValidationPipe } from './common/pipes/validation.pipe';
+import * as express from 'express';
 
-export default async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
-  app.useGlobalPipes(GlobalValidationPipe);
+const server = express();
+
+export const createApp = async () => {
+  const app = await NestFactory.create(AppModule, new ExpressAdapter(server));
+
   app.enableCors({
     origin: process.env.FRONTEND_URL,
     credentials: true,
   });
-  await app.listen(process.env.PORT ?? 8000);
+
+  app.useGlobalPipes(GlobalValidationPipe);
+  await app.init();
+  return server;
+};
+
+export default async function handler(req: any, res: any) {
+  const app = await createApp();
+  app(req, res);
 }
-bootstrap();

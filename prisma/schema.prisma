@@ -8,7 +8,7 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
+  provider  = "postgresql"
 }
 
 enum SpaceType {
@@ -50,6 +50,7 @@ model Space {
   spaceUsers SpaceUser[]
   expenses   Expense[]
   invites    Invite[]
+  categories Category[]
 }
 
 model SpaceUser {
@@ -70,12 +71,19 @@ model SpaceUser {
 }
 
 model Category {
-  id        String   @id @default(cuid())
-  name      String   @unique
+  id   String @id @default(cuid())
+  name String
+
+  spaceId String
+  space   Space  @relation(fields: [spaceId], references: [id], onDelete: Cascade)
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   expenses Expense[]
+
+  @@unique([name, spaceId])
+  @@index([spaceId])
 }
 
 model Expense {

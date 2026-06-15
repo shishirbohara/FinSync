@@ -104,6 +104,8 @@ export class ExpenseService {
 
     const data: ExpenseWithDetails[] = expenses.map(({ user, ...rest }) => ({
       ...rest,
+      date: rest.date.toISOString(),
+      createdAt:rest.createdAt.toISOString(),
       addedBy: user,
     }));
 

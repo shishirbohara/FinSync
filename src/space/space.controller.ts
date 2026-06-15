@@ -42,10 +42,12 @@ export class SpaceController {
   }
 
   @Get()
+  @UseGuards(JwtGuard)
   async findAll(
+    @CurrentUser() user: UserProfile,
     @Query() dto: GetSpacesDto,
-  ): Promise<ApiResponse<PaginatedResult<Space>>> {
-    const data = await this.spaceService.findAll(dto);
+  ): Promise<ApiResponse<PaginatedResult<SpaceWithRole>>> {
+    const data = await this.spaceService.findAll(user.id, dto);
     return successResponse('Spaces fetched successfully', data);
   }
 

@@ -1,6 +1,11 @@
 import { Space, SpaceRole } from '@prisma/client';
 
-export interface SpaceWithRole extends Space {
+export type SpaceData = Pick<
+  Space,
+  'id' | 'name' | 'description' | 'type' | 'createdAt'
+>;
+
+export interface SpaceWithRole extends SpaceData {
   role: SpaceRole;
 }
 

@@ -46,20 +46,41 @@ export class SpaceService {
     return { ...space, role: SpaceRole.ADMIN };
   }
 
-  async findAll(dto: GetSpacesDto): Promise<PaginatedResult<Space>> {
+  async findAll(
+    userId: string,
+    dto: GetSpacesDto,
+  ): Promise<PaginatedResult<SpaceWithRole>> {
     const { limit, page } = dto;
     const skip = (page - 1) * limit;
 
-    const [spaces, total] = await this.prisma.$transaction([
-      this.prisma.space.findMany({
+    const [spaceUsers, total] = await this.prisma.$transaction([
+      this.prisma.spaceUser.findMany({
+        where: { userId },
         skip,
         take: limit,
         orderBy: { createdAt: 'desc' },
+        select: {
+          role: true,
+          space: {
+            select: {
+              id: true,
+              name: true,
+              description: true,
+              type: true,
+              createdAt: true,
+            },
+          },
+        },
       }),
-      this.prisma.space.count(),
+      this.prisma.spaceUser.count({ where: { userId } }),
     ]);
 
-    return { data: spaces, limit, page, total };
+    const data: SpaceWithRole[] = spaceUsers.map(({ space, role }) => ({
+      ...space,
+      role,
+    }));
+
+    return { data, total, page, limit };
   }
 
   async findOne(id: string): Promise<Space> {

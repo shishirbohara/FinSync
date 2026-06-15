@@ -2,8 +2,8 @@ export interface ExpenseWithDetails {
   id: string;
   task: string;
   amount: number;
-  date: Date;
-  createdAt: Date;
+  date: string;
+  createdAt: string;
   category: {
     id: string;
     name: string;

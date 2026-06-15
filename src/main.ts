@@ -10,7 +10,7 @@ export const createApp = async () => {
   const app = await NestFactory.create(AppModule, new ExpressAdapter(server));
 
   app.enableCors({
-    origin: 'https://finsync-fe-two.vercel.app',
+    origin: true,
     credentials: true,
   });
 
